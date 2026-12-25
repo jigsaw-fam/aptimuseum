@@ -91,7 +91,7 @@ function renderDetail() {
   $('next').disabled = current === tokens.length - 1;
   $('hires').hidden = !variant.hires;
   if (variant.hires) $('hires').href = assetUrl(variant.hires, token.key, variant.ext);
-  $('glb').href = assetUrl('nft3dgltf', token.key, 'glb');
+  $('museum').href = `./#visit=${token.id}`;
 }
 
 function openToken(index) {

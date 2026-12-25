@@ -19,6 +19,7 @@ header {
   background: var(--wall); border-bottom: 1px solid var(--frame);
 }
 h1 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -.02em; }
+h1 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 #jump { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
 #jump-error { color: var(--accent); }
 #jump-error:empty { display: none; }

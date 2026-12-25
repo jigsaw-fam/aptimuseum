@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue - Aptimuseum</title>
+<meta name="description" content="Browse every revealed Apetimism token and switch between its image variants.">
+<link rel="stylesheet" href="catalogue.css">
+<script src="config.js" defer></script>
+<script src="catalogue.js" defer></script>
+</head>
+<body>
+<header>
+  <h1><a href="./">Aptimuseum</a> catalogue</h1>
+  <form id="jump">
+    <label for="token">Token</label>
+    <input id="token" type="number" inputmode="numeric" min="1" required>
+    <button>Open</button>
+    <span id="jump-error" role="alert"></span>
+  </form>
+  <fieldset class="variants" id="grid-variants"><legend>Variant</legend></fieldset>
+</header>
+
+<main id="grid"></main>
+<noscript><p class="noscript">The gallery needs JavaScript to list the tokens.</p></noscript>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="detail-bar">
+    <h2 id="detail-title"></h2>
+    <button type="button" id="close">Close</button>
+  </div>
+  <div class="frame"><img id="detail-img" alt=""></div>
+  <fieldset class="variants" id="detail-variants"><legend>Variant</legend></fieldset>
+  <div class="detail-actions">
+    <button type="button" id="prev">Previous</button>
+    <button type="button" id="next">Next</button>
+    <a id="hires" target="_blank" rel="noopener">Hi-res image</a>
+    <a id="museum">View in museum</a>
+  </div>
+</dialog>
+</body>
+</html>

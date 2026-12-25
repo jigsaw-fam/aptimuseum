@@ -4,39 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aptimuseum</title>
-<meta name="description" content="Browse every revealed Apetimism token and switch between its image variants.">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="Walk through a 3D museum of Apetimism apes.">
+<script>
+  // Links shared before the museum existed pointed at the catalogue.
+  if (/[#&](token|variant)=/.test(location.hash)) location.replace('catalogue.html' + location.hash);
+</script>
+<link rel="stylesheet" href="museum.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
 <script src="config.js" defer></script>
-<script src="app.js" defer></script>
+<script src="museum.js" type="module"></script>
 </head>
 <body>
+<canvas id="view" tabindex="0" aria-label="3D museum. Walk with W A S D or the arrow keys, and press Enter to look closely at the nearest ape."></canvas>
+
 <header>
   <h1>Aptimuseum</h1>
-  <form id="jump">
-    <label for="token">Token</label>
-    <input id="token" type="number" inputmode="numeric" min="1" required>
-    <button>Open</button>
-    <span id="jump-error" role="alert"></span>
-  </form>
-  <fieldset class="variants" id="grid-variants"><legend>Variant</legend></fieldset>
+  <button type="button" popovertarget="rooms">Rooms</button>
+  <a href="catalogue.html">Catalogue</a>
 </header>
 
-<main id="grid"></main>
-<noscript><p class="noscript">The gallery needs JavaScript to list the tokens.</p></noscript>
+<p id="hint">
+  <span class="mouse">Drag to look around. Walk with WASD or the arrow keys, or click the floor. Click an ape to look closely.</span>
+  <span class="touch">Drag to look around. Tap the floor to walk there, or tap an ape to look closely.</span>
+</p>
 
-<dialog id="detail" aria-labelledby="detail-title">
-  <div class="detail-bar">
-    <h2 id="detail-title"></h2>
-    <button type="button" id="close">Close</button>
-  </div>
-  <div class="frame"><img id="detail-img" alt=""></div>
-  <fieldset class="variants" id="detail-variants"><legend>Variant</legend></fieldset>
-  <div class="detail-actions">
-    <button type="button" id="prev">Previous</button>
-    <button type="button" id="next">Next</button>
-    <a id="hires" target="_blank" rel="noopener">Hi-res image</a>
-    <a id="glb">3D model (GLB)</a>
-  </div>
-</dialog>
+<nav id="rooms" popover aria-label="Rooms">
+  <ul id="room-list"></ul>
+  <form id="visit">
+    <label for="visit-token">See any token in 3D</label>
+    <div>
+      <input id="visit-token" type="number" inputmode="numeric" min="1" placeholder="Token" required>
+      <button>Show</button>
+      <button type="button" id="random">Random</button>
+    </div>
+    <p id="visit-error" role="alert"></p>
+  </form>
+</nav>
+
+<section id="closeup" aria-live="polite" hidden>
+  <h2 id="closeup-title"></h2>
+  <p id="closeup-status"></p>
+  <a id="closeup-link">See all images</a>
+  <button type="button" id="closeup-close">Step back</button>
+</section>
+
+<div id="fallback" hidden>
+  <p>The 3D museum can't run in this browser. You can still see every ape in the <a href="catalogue.html">catalogue</a>.</p>
+</div>
+<noscript><p class="noscript">The museum needs JavaScript.</p></noscript>
 </body>
 </html>

@@ -1,0 +1,11 @@
+{
+  "hall": { "color": "#a8a86c", "tokens": [1, 2] },
+  "rooms": [
+    { "id": "red", "title": "Red", "color": "#cc3030", "tokens": [154, 538, 826, 858, 986, 1034, 1162, 1258] },
+    { "id": "blue", "title": "Blue", "color": "#5490b4", "tokens": [266, 1002, 1226, 1418, 1690, 2042, 2090, 2906] },
+    { "id": "magenta", "title": "Magenta", "color": "#a84878", "tokens": [202, 394, 410, 666, 842, 1626, 2506, 3690] },
+    { "id": "teal", "title": "Teal", "color": "#00a884", "tokens": [138, 314, 1306, 2346, 2682, 2762, 3546, 3626] },
+    { "id": "far", "title": "Far places", "color": "#2c3a58", "tokens": [298, 1802, 938, 2234, 1642, 2618, 682, 2298] }
+  ],
+  "visit": { "id": "visit", "title": "Any token", "color": "#8a62b4" }
+}
