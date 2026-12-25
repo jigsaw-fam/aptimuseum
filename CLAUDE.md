@@ -2,9 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Status
+## Site
 
-The repo currently contains only reference data in `specs/`. There is no application code, build, lint or test tooling yet; update this file when those are added.
+Static gallery site in plain HTML, CSS and JS: no build, lint, tests or dependencies.
+
+`docs/` is the web root; keep asset paths relative. Preview with `python3 -m http.server -d docs`.
+
+- `docs/config.js` is a copy of `specs/config.js`, because pages can't load files outside `docs/`. After changing the spec, run `cp specs/config.js docs/config.js`.
+- The gallery treats the array index as the token number and skips `"hidden"` entries.
+- Image variants are defined in `VARIANTS` in `docs/app.js`; both variant switches are built from it.
+- Every token is in the DOM at once and relies on `loading="lazy"`, so set `loading` before `src`.
 
 ## Specs
 
